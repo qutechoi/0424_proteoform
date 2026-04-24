@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>분자생물학의 여행 · DNA → mRNA → Protein → Proteoform</title>
+  <meta name="description" content="DNA, mRNA, 단백질, 그리고 프로테오폼까지. 생명의 정보 흐름을 인터랙티브하게 배워보세요." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo">
+        <span class="logo-dot"></span>
+        <span>Molecular Journey</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#intro">개요</a></li>
+        <li><a href="#dna">DNA</a></li>
+        <li><a href="#mrna">mRNA</a></li>
+        <li><a href="#protein">Protein</a></li>
+        <li><a href="#proteoform">Proteoform</a></li>
+        <li><a href="#quiz">퀴즈</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <canvas id="heroCanvas"></canvas>
+    </div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">생명의 중심 원리 · Central Dogma & Beyond</p>
+      <h1 class="hero__title">
+        <span class="grad grad--a">DNA</span>
+        <span class="arrow">→</span>
+        <span class="grad grad--b">mRNA</span>
+        <span class="arrow">→</span>
+        <span class="grad grad--c">Protein</span>
+        <span class="arrow">→</span>
+        <span class="grad grad--d">Proteoform</span>
+      </h1>
+      <p class="hero__sub">
+        유전 정보가 어떻게 세포 안에서 읽히고, 복사되고, 번역되어 결국 수많은 단백질 형태로 분화되는지를<br/>
+        눈으로 보고, 손으로 만지며 배우는 인터랙티브 학습입니다.
+      </p>
+      <div class="hero__cta">
+        <a href="#intro" class="btn btn--primary">여행 시작하기</a>
+        <a href="#quiz" class="btn btn--ghost">바로 퀴즈 풀기</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTRO / CENTRAL DOGMA -->
+  <section id="intro" class="section">
+    <div class="container">
+      <h2 class="section__title">중심 원리 한눈에 보기</h2>
+      <p class="section__lead">
+        Francis Crick이 1958년 제안한 <strong>중심 원리(Central Dogma)</strong>는 "DNA에 저장된 정보가 mRNA로 복사되고,
+        다시 단백질로 번역된다"는 생명의 정보 흐름을 뜻합니다. 여기에 최근에는 <strong>프로테오폼(Proteoform)</strong>이라는
+        개념이 더해져, 하나의 유전자에서 수십~수백 가지 단백질 변이체가 생겨난다는 사실이 드러났습니다.
+      </p>
+
+      <div class="dogma">
+        <button class="dogma__step" data-step="dna" aria-label="DNA 단계로 이동">
+          <div class="dogma__icon">🧬</div>
+          <div class="dogma__label">DNA</div>
+          <div class="dogma__desc">저장소<br/>double helix</div>
+        </button>
+        <div class="dogma__arrow" data-arrow="transcription">
+          <span class="dogma__arrow-label">전사 Transcription</span>
+        </div>
+        <button class="dogma__step" data-step="mrna" aria-label="mRNA 단계로 이동">
+          <div class="dogma__icon">📨</div>
+          <div class="dogma__label">mRNA</div>
+          <div class="dogma__desc">전령<br/>single strand</div>
+        </button>
+        <div class="dogma__arrow" data-arrow="translation">
+          <span class="dogma__arrow-label">번역 Translation</span>
+        </div>
+        <button class="dogma__step" data-step="protein" aria-label="Protein 단계로 이동">
+          <div class="dogma__icon">🧶</div>
+          <div class="dogma__label">Protein</div>
+          <div class="dogma__desc">기능 수행자<br/>amino acid chain</div>
+        </button>
+        <div class="dogma__arrow" data-arrow="diversification">
+          <span class="dogma__arrow-label">다양화 Diversification</span>
+        </div>
+        <button class="dogma__step" data-step="proteoform" aria-label="Proteoform 단계로 이동">
+          <div class="dogma__icon">🎭</div>
+          <div class="dogma__label">Proteoform</div>
+          <div class="dogma__desc">수많은 얼굴<br/>PTM · splicing</div>
+        </button>
+      </div>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="fact__num">~30억</div>
+          <div class="fact__label">인간 게놈 염기쌍 수 (bp)</div>
+        </div>
+        <div class="fact">
+          <div class="fact__num">~20,000</div>
+          <div class="fact__label">인간 단백질 부호화 유전자</div>
+        </div>
+        <div class="fact">
+          <div class="fact__num">수백만</div>
+          <div class="fact__label">가능한 Proteoform 수</div>
+        </div>
+        <div class="fact">
+          <div class="fact__num">20</div>
+          <div class="fact__label">표준 아미노산 종류</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DNA SECTION -->
+  <section id="dna" class="section section--dna">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__kicker">Chapter 1</span>
+        <h2 class="section__title"><span class="grad grad--a">DNA</span> · 정보의 이중 나선</h2>
+        <p class="section__lead">
+          DNA는 <strong>A, T, G, C</strong> 네 가지 염기로 이루어진 이중 나선 구조입니다.
+          두 가닥은 상보적으로 짝을 이룹니다: <code>A ↔ T</code>, <code>G ↔ C</code>.
+          이 단순한 규칙이 생명의 모든 정보를 저장하는 비밀입니다.
+        </p>
+      </div>
+
+      <div class="dna-lab">
+        <div class="dna-lab__stage">
+          <canvas id="dnaCanvas" aria-label="DNA 이중 나선 애니메이션"></canvas>
+          <div class="dna-lab__controls-overlay">
+            <button class="chip chip--active" data-dna-view="helix">이중 나선</button>
+            <button class="chip" data-dna-view="ladder">사다리</button>
+            <button class="chip" data-dna-view="pairs">염기쌍</button>
+          </div>
+        </div>
+        <div class="dna-lab__panel">
+          <h3>직접 서열을 입력해 보세요</h3>
+          <p class="muted">A, T, G, C만 입력 가능합니다. 아래에서 상보 가닥이 자동으로 만들어집니다.</p>
+          <label class="field">
+            <span class="field__label">5' → 3' 원본 가닥</span>
+            <input id="dnaInput" type="text" maxlength="40" placeholder="예: ATGCCTGAATTCGGC" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="dna-pairs" id="dnaPairs" aria-live="polite"></div>
+
+          <div class="stats-row">
+            <div class="stat">
+              <div class="stat__label">길이</div>
+              <div class="stat__value" id="dnaLen">0 nt</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">GC 함량</div>
+              <div class="stat__value" id="dnaGC">0 %</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">녹는점 (Tm)</div>
+              <div class="stat__value" id="dnaTm">— ℃</div>
+            </div>
+          </div>
+
+          <div class="tips">
+            <h4>💡 알아두기</h4>
+            <ul>
+              <li><strong>5' → 3' 방향</strong>: DNA 합성은 언제나 이 방향으로만 일어납니다.</li>
+              <li><strong>GC 함량이 높으면</strong> 수소결합이 3개라 더 안정적이고 녹는점이 높습니다.</li>
+              <li><strong>뉴클레오타이드</strong> = 당 + 인산 + 염기, DNA의 기본 단위입니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- mRNA SECTION -->
+  <section id="mrna" class="section section--mrna">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__kicker">Chapter 2</span>
+        <h2 class="section__title"><span class="grad grad--b">mRNA</span> · 전사의 순간</h2>
+        <p class="section__lead">
+          핵 안의 DNA는 너무 소중해서 세포질로 나가지 않습니다. 대신 RNA 중합효소가 필요한 부분만 복사해 <strong>mRNA</strong>를 만듭니다.
+          이때 <strong>T는 U(우라실)</strong>로 바뀝니다. 이 과정을 <strong>전사(Transcription)</strong>라고 합니다.
+        </p>
+      </div>
+
+      <div class="transcribe">
+        <div class="transcribe__strands">
+          <div class="strand strand--dna">
+            <span class="strand__tag">DNA 주형 가닥 (3'→5')</span>
+            <div class="strand__bases" id="tplStrand"></div>
+          </div>
+          <div class="strand strand--dna strand--sense">
+            <span class="strand__tag">DNA 의미 가닥 (5'→3')</span>
+            <div class="strand__bases" id="senseStrand"></div>
+          </div>
+          <div class="strand strand--mrna">
+            <span class="strand__tag">mRNA (5'→3')</span>
+            <div class="strand__bases" id="mrnaStrand"></div>
+            <div class="polymerase" id="polymerase" aria-hidden="true">RNA Pol</div>
+          </div>
+        </div>
+
+        <div class="transcribe__controls">
+          <button class="btn btn--primary" id="btnTranscribeStart">▶ 전사 시작</button>
+          <button class="btn btn--ghost" id="btnTranscribeReset">↺ 초기화</button>
+          <label class="speed">
+            속도
+            <input type="range" id="transcribeSpeed" min="1" max="10" value="5" />
+          </label>
+        </div>
+
+        <div class="compare">
+          <h4>🔎 DNA와 mRNA의 차이</h4>
+          <table class="compare-table">
+            <thead><tr><th></th><th>DNA</th><th>mRNA</th></tr></thead>
+            <tbody>
+              <tr><td>당 (Sugar)</td><td>디옥시리보스</td><td>리보스 (OH 하나 더)</td></tr>
+              <tr><td>가닥 (Strand)</td><td>이중 가닥</td><td>단일 가닥</td></tr>
+              <tr><td>염기 (Base)</td><td>A·T·G·C</td><td>A·<strong>U</strong>·G·C</td></tr>
+              <tr><td>위치 (Location)</td><td>핵 안</td><td>핵 → 세포질</td></tr>
+              <tr><td>수명 (Lifespan)</td><td>매우 길다</td><td>짧다 (분~시간)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTEIN SECTION -->
+  <section id="protein" class="section section--protein">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__kicker">Chapter 3</span>
+        <h2 class="section__title"><span class="grad grad--c">Protein</span> · 번역과 접힘</h2>
+        <p class="section__lead">
+          리보솜은 mRNA를 세 글자씩 읽어 아미노산을 이어 붙입니다. 세 글자 묶음을 <strong>코돈(Codon)</strong>,
+          시작은 <code>AUG</code>(Met), 끝은 <code>UAA·UAG·UGA</code>입니다. 완성된 폴리펩타이드는 입체적으로 접혀 기능을 얻습니다.
+        </p>
+      </div>
+
+      <div class="translate">
+        <div class="translate__top">
+          <div class="ribosome" id="ribosome" aria-hidden="true">
+            <div class="ribosome__body">Ribosome</div>
+          </div>
+          <div class="translate__mrna" id="translateMrna"></div>
+        </div>
+
+        <div class="translate__chain" id="aaChain" aria-live="polite"></div>
+
+        <div class="translate__controls">
+          <button class="btn btn--primary" id="btnTranslateStart">▶ 번역 시작</button>
+          <button class="btn btn--ghost" id="btnTranslateReset">↺ 초기화</button>
+          <label class="speed">
+            속도
+            <input type="range" id="translateSpeed" min="1" max="10" value="5" />
+          </label>
+        </div>
+
+        <div class="codon-explorer">
+          <h4>🔬 코돈 탐색기</h4>
+          <p class="muted">세 개의 RNA 염기를 선택하면 어떤 아미노산이 만들어지는지 알려줍니다.</p>
+          <div class="codon-picker">
+            <select id="codonA">
+              <option>U</option><option>C</option><option>A</option><option>G</option>
+            </select>
+            <select id="codonB">
+              <option>U</option><option>C</option><option>A</option><option>G</option>
+            </select>
+            <select id="codonC">
+              <option>U</option><option>C</option><option>A</option><option>G</option>
+            </select>
+            <div class="codon-result" id="codonResult">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTEOFORM SECTION -->
+  <section id="proteoform" class="section section--proteoform">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__kicker">Chapter 4</span>
+        <h2 class="section__title"><span class="grad grad--d">Proteoform</span> · 하나의 유전자, 수많은 얼굴</h2>
+        <p class="section__lead">
+          한 개의 유전자는 <strong>하나의 단백질만 만드는 게 아닙니다</strong>. 대체 스플라이싱, 번역 후 수정(PTM),
+          단백질 분해 등으로 수많은 <strong>프로테오폼</strong>이 생겨납니다. 같은 이름이지만 성격이 다른 쌍둥이들 같은 존재죠.
+        </p>
+      </div>
+
+      <div class="proteoform-lab">
+        <div class="proteoform-lab__controls">
+          <p class="muted">아래 스위치로 단백질에 변형을 가해 보세요. 형태와 이름이 달라집니다.</p>
+          <div class="toggles">
+            <label class="toggle">
+              <input type="checkbox" data-ptm="phos" />
+              <span class="toggle__track"><span class="toggle__thumb"></span></span>
+              <span class="toggle__label">인산화 (Phosphorylation)</span>
+              <span class="toggle__hint">P 추가 · 스위치 ON/OFF</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" data-ptm="glyco" />
+              <span class="toggle__track"><span class="toggle__thumb"></span></span>
+              <span class="toggle__label">당화 (Glycosylation)</span>
+              <span class="toggle__hint">당 사슬 부착 · 인식·안정화</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" data-ptm="ubiq" />
+              <span class="toggle__track"><span class="toggle__thumb"></span></span>
+              <span class="toggle__label">유비퀴틴화 (Ubiquitination)</span>
+              <span class="toggle__hint">분해 신호 · "유통기한 스티커"</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" data-ptm="splice" />
+              <span class="toggle__track"><span class="toggle__thumb"></span></span>
+              <span class="toggle__label">대체 스플라이싱 (Alt. Splicing)</span>
+              <span class="toggle__hint">엑손 조합 변경 · 새 변이체</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" data-ptm="cleave" />
+              <span class="toggle__track"><span class="toggle__thumb"></span></span>
+              <span class="toggle__label">단백질 분해 (Proteolysis)</span>
+              <span class="toggle__hint">일부 절단 · 활성화 또는 비활성화</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="proteoform-lab__stage">
+          <div class="proteoform-card">
+            <div class="proteoform-card__visual">
+              <div class="aa-chain" id="ptmChain"></div>
+            </div>
+            <div class="proteoform-card__meta">
+              <div>
+                <div class="meta__key">현재 Proteoform ID</div>
+                <div class="meta__val" id="proteoformId">P-000000</div>
+              </div>
+              <div>
+                <div class="meta__key">추정 분자량</div>
+                <div class="meta__val" id="proteoformMass">— kDa</div>
+              </div>
+              <div>
+                <div class="meta__key">기능 상태</div>
+                <div class="meta__val" id="proteoformState">기본형 (Canonical)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proteoform-analogy">
+        <h4>🎭 비유로 이해하기</h4>
+        <p>
+          유전자를 <strong>대본</strong>이라고 해봅시다. mRNA는 배우에게 전달되는 <strong>대사 복사본</strong>,
+          단백질은 그걸 연기하는 <strong>배우</strong>입니다. 프로테오폼은 같은 배우가 <strong>의상·분장·소품</strong>을 바꿔
+          전혀 다른 배역을 연기하는 것과 같아요. 한 배우가 햄릿이 되었다가, 의상을 갈아입고 광대가 되기도 합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="section section--quiz">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__kicker">Final</span>
+        <h2 class="section__title">이해도 체크 퀴즈</h2>
+        <p class="section__lead">여기까지 오셨다면 충분합니다. 5문제로 개념을 정리해 봅시다.</p>
+      </div>
+      <div class="quiz" id="quiz"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 · Molecular Journey · DNA → mRNA → Protein → Proteoform</p>
+      <p class="muted">교육용 오픈 프로젝트 · 즐겁게 배우셨기를 🌱</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
